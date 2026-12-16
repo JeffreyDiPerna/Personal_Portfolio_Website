@@ -53,6 +53,10 @@ export default function ExperiencesPage() {
       color: "#0369a1",
       type: "AI/ML/Data",
       points: [
+        "Reduced projected AI request costs by 48% and increased model intelligence 15% by engineering an LLM routing plugin that dynamically selected cost-efficient models based on task requirements",
+        "Reduced editor-to-terminal switching by an estimated 50% by building a VS Code extension that integrated OpenCode Sessions and conversational AI into developer workflows",
+        "Automated enterprise portfolio management workflows through reusable Claude Code skills, reducing recurring operational effort by 32%",
+        "Reduced reliance on third-party SaaS platforms by designing an in-house solution to replace Workato"
       ]
     },
     {
