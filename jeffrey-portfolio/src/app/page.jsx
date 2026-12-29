@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
@@ -61,6 +62,7 @@ const plateReveal = {
 };
 
 export default function Home() {
+  const [hoveredBook, setHoveredBook] = useState(null);
   const navButtons = [
     { href: '/about', Emblem: OpenBookEmblem, label: 'About', cloth: 'espresso' },
     { href: '/projects', Emblem: FolioEmblem, label: 'Projects', cloth: 'oxblood' },
@@ -150,7 +152,7 @@ export default function Home() {
               </motion.p>
             </div>
 
-            {/* Right Stage: Ex-Libris Portrait Plate */}
+            {/* Right Page: Ex-Libris Portrait Plate */}
             <motion.div
               variants={plateReveal}
               whileHover={{ y: -4 }}
@@ -187,35 +189,48 @@ export default function Home() {
               className="shelf-stage"
             >
               <div className="shelf-volumes">
-                {navButtons.map(({ href, Emblem, label, cloth }) => (
-                  <motion.div
-                    key={href}
-                    className="shelf-slot"
-                    whileHover={{ y: -18, rotateY: -7, rotateZ: -1.4 }}
-                    whileTap={{ y: -6, scale: 0.98 }}
-                    transition={{ type: 'spring', stiffness: 340, damping: 24 }}
-                  >
-                    <Link href={href} className={`book-volume cloth-${cloth}`}>
-                      {/* Stacked page block at top edge */}
-                      <span className="book-top-pages" aria-hidden="true" />
-                      {/* Left spine crease & raised bands */}
-                      <span className="book-spine-crease" aria-hidden="true">
-                        <span className="spine-band" />
-                        <span className="spine-band" />
-                      </span>
-                      {/* Hanging Oxblood bookmark ribbon */}
-                      <span className="book-ribbon" aria-hidden="true" />
+                {navButtons.map(({ href, Emblem, label, cloth }) => {
+                  const isHovered = hoveredBook === href;
+                  return (
+                    <div
+                      key={href}
+                      className="shelf-slot"
+                      onMouseEnter={() => setHoveredBook(href)}
+                      onMouseLeave={() => setHoveredBook(null)}
+                    >
+                      <motion.div
+                        animate={
+                          isHovered
+                            ? { y: -14, rotateZ: -1.2, scale: 1.02 }
+                            : { y: 0, rotateZ: 0, scale: 1 }
+                        }
+                        whileTap={{ y: -4, scale: 0.98 }}
+                        transition={{ type: 'spring', stiffness: 360, damping: 28, mass: 0.8 }}
+                        style={{ transformOrigin: 'bottom center' }}
+                      >
+                        <Link href={href} className={`book-volume cloth-${cloth}`}>
+                          {/* Stacked page block at top edge */}
+                          <span className="book-top-pages" aria-hidden="true" />
+                          {/* Left spine crease & raised bands */}
+                          <span className="book-spine-crease" aria-hidden="true">
+                            <span className="spine-band" />
+                            <span className="spine-band" />
+                          </span>
+                          {/* Hanging Oxblood bookmark ribbon */}
+                          <span className="book-ribbon" aria-hidden="true" />
 
-                      {/* Inset Parchment Bookplate with Custom Emblem & Title */}
-                      <span className="book-cover-plate bookplate-corners">
-                        <span className="book-emblem-wrap">
-                          <Emblem size={38} />
-                        </span>
-                        <span className="book-cover-title">{label}</span>
-                      </span>
-                    </Link>
-                  </motion.div>
-                ))}
+                          {/* Inset Parchment Bookplate with Custom Emblem & Title */}
+                          <span className="book-cover-plate bookplate-corners">
+                            <span className="book-emblem-wrap">
+                              <Emblem size={38} />
+                            </span>
+                            <span className="book-cover-title">{label}</span>
+                          </span>
+                        </Link>
+                      </motion.div>
+                    </div>
+                  );
+                })}
               </div>
 
               {/* Physical Espresso Shelf Ledge */}
@@ -262,7 +277,6 @@ export default function Home() {
 
           /* 3D Pull-Out Bookshelf */
           .shelf-stage {
-            perspective: 1200px;
             padding-top: 18px;
           }
 
@@ -272,11 +286,11 @@ export default function Home() {
             gap: 18px;
             align-items: end;
             padding: 0 18px;
-            transform-style: preserve-3d;
           }
 
           .shelf-slot {
-            transform-origin: bottom center;
+            position: relative;
+            perspective: 900px;
           }
 
           :global(.book-volume) {
