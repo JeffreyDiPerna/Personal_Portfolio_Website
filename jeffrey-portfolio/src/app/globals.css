@@ -1,410 +1,183 @@
+/* Classic Independent Bookshop — Strict 3-Color System */
 
-/* src/app/globals.css
-   Premium professional theme with gradient backgrounds and glass morphism
-*/
-
-/* --------------------------------
-   Theme tokens
----------------------------------*/
 :root {
-  /* Base colors - Modern light theme */
-  --bg-primary: #ffffff;
-  --bg-secondary: #f8fafc;
-  --bg-gradient-start: #eff6ff;
-  --bg-gradient-end: #f0f9ff;
-  
-  --text-primary: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #64748b;
-  
-  --border-primary: rgba(30, 41, 59, 0.1);
-  --border-accent: rgba(3, 105, 161, 0.2);
+  /* 3 Core Colors */
+  --parchment: #f5f0e6;
+  --espresso: #1e1814;
+  --oxblood: #8b261d;
 
-  /* Modern cool accents */
-  --primary: #0369a1;        /* professional blue */
-  --primary-light: #0ea5e9;  /* sky blue */
-  --primary-dark: #075985;
-  --secondary: #06b6d4;      /* cyan */
-  --accent: #0891b2;         /* teal */
-  --accent-warm: #f59e0b;    /* amber */
+  /* Opacity-derived tokens strictly from the 3 core colors */
+  --parchment-raised: rgba(255, 255, 255, 0.5);
+  --espresso-soft: rgba(30, 24, 20, 0.78);
+  --espresso-muted: rgba(30, 24, 20, 0.58);
+  --espresso-rule: rgba(30, 24, 20, 0.22);
+  --espresso-faint: rgba(30, 24, 20, 0.06);
+  --oxblood-tint: rgba(139, 38, 29, 0.09);
+  --oxblood-border: rgba(139, 38, 29, 0.42);
 
-  /* Glass morphism - light theme */
-  --glass-bg: rgba(255, 255, 255, 0.8);
-  --glass-border: rgba(30, 41, 59, 0.1);
-  --glass-shadow: 0 8px 32px 0 rgba(30, 41, 59, 0.1);
+  /* Typography */
+  --font-display-family: var(--font-display), "Newsreader", Georgia, serif;
+  --font-sans-family: var(--font-sans), "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
 
-  /* Layout scale */
-  --max-w: 75rem;
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 48px;
-  --space-8: 64px;
-
-  /* Shadows - Premium depth */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
-  --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.3);
-
-  /* Shape */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  /* Layout */
+  --max-w: 1180px;
+  --radius-sharp: 2px;
 }
 
-
-/* --------------------------------
-   Reset & base
----------------------------------*/
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-html, body {
-  height: 100%;
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
   overflow-x: hidden;
 }
 
 body {
-  margin: 0;
-  background: var(--bg-primary);
-  /* Modern light gradient background */
-  background-image: 
-    radial-gradient(at 0% 0%, rgba(3, 105, 161, 0.08) 0px, transparent 50%),
-    radial-gradient(at 100% 0%, rgba(6, 182, 212, 0.08) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.06) 0px, transparent 50%),
-    radial-gradient(at 0% 100%, rgba(3, 105, 161, 0.06) 0px, transparent 50%);
-  background-attachment: fixed;
-  color: var(--text-primary);
-  font-family:
-    'Inter', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
-    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-  line-height: 1.6;
+  position: relative;
+  background-color: var(--parchment);
+  color: var(--espresso);
+  font-family: var(--font-sans-family);
+  line-height: 1.65;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-image:
+    linear-gradient(to right, rgba(30, 24, 20, 0.025) 1px, transparent 1px),
+    radial-gradient(circle at 18% 12%, rgba(139, 38, 29, 0.035), transparent 48%);
+  background-size: 88px 100%, 100% 100%;
 }
 
-/* Media defaults */
-img, svg, video {
+/* Subtle cotton paper grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display-family);
+  color: var(--espresso);
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+img,
+svg,
+video {
   max-width: 100%;
   height: auto;
   display: block;
 }
 
-/* Links */
 a {
-  color: var(--primary-light);
+  color: inherit;
   text-decoration: none;
-  transition: color 0.2s ease;
-}
-a:hover {
-  color: var(--accent);
 }
 
-/* Focus ring for accessibility */
 :focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline: 2px solid var(--oxblood);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
-/* Text selection - premium accent */
 ::selection {
-  background: var(--primary);
-  color: #ffffff;
+  background-color: var(--oxblood);
+  color: var(--parchment);
 }
 
-/* --------------------------------
-   Layout defaults
----------------------------------*/
-main {
+/* Bookshop Layout Utilities */
+.bookshop-shell {
+  width: 100%;
   max-width: var(--max-w);
-  padding: var(--space-6);
   margin: 0 auto;
-  min-height: 100vh;
+  padding: clamp(32px, 5vw, 60px) clamp(20px, 4vw, 48px);
 }
 
-/* Space direct children in main */
-main > * + * {
-  margin-top: var(--space-5);
+.bookshop-double-rule {
+  height: 5px;
+  width: 100%;
+  border-top: 2px solid var(--espresso);
+  border-bottom: 1px solid var(--espresso-rule);
 }
 
-/* --------------------------------
-   Typography scale
----------------------------------*/
-h1, h2, h3, h4, h5, h6 {
-  line-height: 1.2;
-  margin: 0;
-  letter-spacing: -0.025em;
-  font-weight: 700;
-  color: var(--text-primary);
+/* Layered page-edge stacking effect */
+.page-edge-stack {
+  box-shadow:
+    3px 3px 0 0 var(--parchment),
+    4px 4px 0 0 var(--espresso-rule),
+    7px 7px 0 0 var(--parchment),
+    8px 8px 0 0 var(--espresso-rule);
 }
 
-h1 {
-  font-size: clamp(2.25rem, 5vw, 3.5rem);
-  font-weight: 800;
-  background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  margin-bottom: var(--space-4);
-}
-
-h2 {
-  font-size: clamp(1.75rem, 4vw, 2.25rem);
-  color: var(--text-primary);
-  margin-bottom: var(--space-3);
-}
-
-h3 {
-  font-size: clamp(1.25rem, 3vw, 1.5rem);
-  color: var(--text-secondary);
-  margin-bottom: var(--space-2);
-}
-
-p {
-  margin: 0;
-  color: var(--text-secondary);
-  line-height: 1.7;
-}
-
-/* --------------------------------
-   Landing page layout
----------------------------------*/
-.landing-layout {
-  display: grid;
-  gap: 48px;
-}
-
-@media (min-width: 900px) {
-  .landing-page {
-    padding: 40px 48px !important;
-  }
-
-  .landing-layout {
-    max-width: 1180px !important;
-    grid-template-columns: minmax(0, 1fr) minmax(360px, 0.9fr);
-    align-items: center;
-    gap: 72px;
-    text-align: left !important;
-  }
-
-  .landing-intro {
-    min-width: 0;
-  }
-
-  .landing-intro .profile-image {
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    margin-bottom: 32px !important;
-  }
-
-  .landing-intro p {
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-  }
-
-  .landing-intro p:last-child {
-    max-width: 560px !important;
-    margin-bottom: 0 !important;
-  }
-
-  .landing-nav {
-    max-width: none !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 20px !important;
-    margin: 0 !important;
-  }
-}
-
-@media (max-width: 899px) {
-  .landing-nav {
-    margin-top: 48px !important;
-  }
-}
-
-/* --------------------------------
-   Glass Morphism Cards
----------------------------------*/
-.glass-card {
-  background: var(--glass-bg);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-lg);
-  padding: var(--space-6);
-  box-shadow: var(--shadow-lg);
-  transition: all 0.3s ease;
-}
-
-.glass-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-xl), var(--shadow-glow);
-  border-color: var(--border-accent);
-}
-
-/* --------------------------------
-   Premium Buttons
----------------------------------*/
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 14px 28px;
-  border-radius: var(--radius-md);
-  font-weight: 600;
-  font-size: 1rem;
-  letter-spacing: 0.025em;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  cursor: pointer;
-  border: none;
-  text-decoration: none;
+/* Corner bookplate registration ticks */
+.bookplate-corners {
   position: relative;
-  overflow: hidden;
 }
 
-.btn-primary {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-  color: var(--text-primary);
-  box-shadow: var(--shadow-md);
+.bookplate-corners::before,
+.bookplate-corners::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
 }
 
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg), 0 0 30px rgba(99, 102, 241, 0.4);
+.bookplate-corners::before {
+  top: 6px;
+  left: 6px;
+  border-top: 1.5px solid var(--oxblood);
+  border-left: 1.5px solid var(--oxblood);
 }
 
-.btn-outline {
-  background: transparent;
-  color: var(--primary-light);
-  border: 2px solid var(--primary);
-  box-shadow: var(--shadow-sm);
+.bookplate-corners::after {
+  bottom: 6px;
+  right: 6px;
+  border-bottom: 1.5px solid var(--oxblood);
+  border-right: 1.5px solid var(--oxblood);
 }
 
-.btn-outline:hover {
-  background: var(--primary);
-  color: var(--text-primary);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md), var(--shadow-glow);
+/* Distressed rubber ink stamp */
+.ink-stamp {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1.5px solid var(--oxblood);
+  border-radius: 2px;
+  color: var(--oxblood);
+  background-color: var(--oxblood-tint);
+  font-family: var(--font-display-family);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transform: rotate(-3deg);
+  box-shadow: inset 0 0 0 1px rgba(139, 38, 29, 0.18);
 }
 
-/* --------------------------------
-   Utilities
----------------------------------*/
-.container {
-  max-width: var(--max-w);
-  margin-inline: auto;
-  padding-inline: var(--space-6);
-}
-
-.gradient-text {
-  background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.section-spacing {
-  padding: var(--space-8) 0;
-}
-
-.visually-hidden {
-  position: absolute !important;
-  width: 1px;
-  height: 1px;
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
-  overflow: hidden;
-  white-space: nowrap;
-  border: 0;
-  padding: 0;
-  margin: -1px;
-}
-
-/* --------------------------------
-   Animations
----------------------------------*/
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -1000px 0;
-  }
-  100% {
-    background-position: 1000px 0;
-  }
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 0.6s ease-out;
-}
-
-/* --------------------------------
-   Responsive
----------------------------------*/
-@media (max-width: 768px) {
-  :root {
-    --space-6: 20px;
-    --space-7: 32px;
-    --space-8: 48px;
-  }
-  
-  main {
-    padding: var(--space-5);
-  }
-  
-  .glass-card {
-    padding: var(--space-5);
-  }
-  
-  .btn {
-    padding: 12px 24px;
-  }
-
-  .project-content {
-    padding: 20px !important;
-  }
-
-  .project-header {
-    align-items: flex-start !important;
-    flex-wrap: wrap;
-    gap: 16px !important;
-  }
-
-  .project-header > div {
-    min-width: 0;
-    flex: 1 1 220px !important;
-  }
-
-  .experience-card {
-    padding: 20px !important;
-    gap: 16px !important;
-  }
-
-  .experience-card .timeline-dot {
-    display: none;
-  }
-
-  .experience-heading {
-    align-items: flex-start !important;
-    flex-wrap: wrap;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

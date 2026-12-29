@@ -1,333 +1,283 @@
 'use client';
 
 import { useState } from 'react';
-import Image from "next/image";
-import Header from "../components/header.jsx";
-import PageTransition from "../components/PageTransition";
+import Image from 'next/image';
+import Header from '../components/header.jsx';
+import PageTransition from '../components/PageTransition';
 import { motion } from 'framer-motion';
 
-const containerVariants = {
+const staggerContainer = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.2,
+      staggerChildren: 0.08,
+      delayChildren: 0.08,
     },
   },
 };
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
+const revealUp = {
+  hidden: { opacity: 0, y: 18 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: "easeOut" },
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
-const cardVariants = {
-  hidden: { opacity: 0, scale: 0.95 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: { duration: 0.5, ease: "easeOut" },
+const contactLinks = [
+  {
+    name: 'Email',
+    href: 'mailto:jeffrey.diperna@gmail.com',
+    icon: '/Gmail_icon_(2026).svg.webp',
+    description: 'Get in touch directly',
+    type: 'Primary',
   },
-  hover: {
-    y: -12,
-    scale: 1.05,
-    boxShadow: "0 20px 50px rgba(3, 105, 161, 0.2)",
-    transition: { duration: 0.3 },
+  {
+    name: 'GitHub',
+    href: 'https://github.com/JeffreyDiPerna',
+    icon: '/Github.svg',
+    description: 'View my repositories',
+    type: 'Portfolio',
   },
-};
+  {
+    name: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/jeffrey-di-perna-39ab101a3/',
+    icon: '/linkedin.webp',
+    description: 'Connect professionally',
+    type: 'Network',
+  },
+  {
+    name: 'Resume',
+    href: '/resume.pdf',
+    icon: '/resume.png',
+    description: 'Download my CV',
+    type: 'Document',
+  },
+];
 
 export default function ContactPage() {
   const [hoveredIndex, setHoveredIndex] = useState(null);
 
-  const contactLinks = [
-    {
-      name: "Email",
-      href: "mailto:jeffrey.diperna@gmail.com",
-      icon: "/Gmail_icon_(2026).svg.webp",
-      color: "#0369a1",
-      description: "Get in touch directly",
-      type: "Primary"
-    },
-    {
-      name: "GitHub",
-      href: "https://github.com/JeffreyDiPerna",
-      icon: "/Github.svg",
-      color: "#06b6d4",
-      description: "View my repositories",
-      type: "Portfolio"
-    },
-    {
-      name: "LinkedIn",
-      href: "https://www.linkedin.com/in/jeffrey-di-perna-39ab101a3/",
-      icon: "/linkedin.webp",
-      color: "#0891b2",
-      description: "Connect professionally",
-      type: "Network"
-    },
-    {
-      name: "Resume",
-      href: "/resume.pdf",
-      icon: "/resume.png",
-      color: "#0ea5e9",
-      description: "Download my CV",
-      type: "Document"
-    }
-  ];
-
   return (
     <PageTransition>
       <Header />
-
-      <main style={{
-        minHeight: "100vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "clamp(32px, 6vw, 60px) clamp(16px, 4vw, 48px)",
-        position: "relative",
-        overflow: "hidden",
-      }}>
-        {/* Background decorative elements */}
-        <div style={{
-          position: "absolute",
-          top: "-400px",
-          right: "-400px",
-          width: "800px",
-          height: "800px",
-          borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(3, 105, 161, 0.08) 0%, transparent 70%)",
-          pointerEvents: "none",
-        }} />
-        <div style={{
-          position: "absolute",
-          bottom: "-300px",
-          left: "-300px",
-          width: "600px",
-          height: "600px",
-          borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(6, 182, 212, 0.08) 0%, transparent 70%)",
-          pointerEvents: "none",
-        }} />
-
+      <main style={{ minHeight: '100vh' }}>
         <motion.div
-          style={{
-            width: "100%",
-            maxWidth: "1000px",
-            position: "relative",
-            zIndex: 1,
-          }}
+          className="bookshop-shell"
           initial="hidden"
           animate="visible"
-          variants={containerVariants}
+          variants={staggerContainer}
         >
-          {/* Header */}
-          <motion.h1
-            variants={itemVariants}
-            style={{
-              margin: "0 0 12px 0",
-              fontSize: "clamp(2.5rem, 5vw, 3.5rem)",
-              fontWeight: 800,
-              textAlign: "center",
-              background: "linear-gradient(135deg, #0369a1 0%, #06b6d4 100%)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
-            }}
-          >
-            Let&apos;s Connect
-          </motion.h1>
+          {/* Correspondence Header Split */}
+          <motion.section variants={revealUp} className="correspondence-split">
+            <div>
+              <h1
+                style={{
+                  fontSize: 'clamp(2.8rem, 6vw, 4.35rem)',
+                  fontWeight: 600,
+                }}
+              >
+                Let&apos;s Connect
+              </h1>
+            </div>
 
-          {/* Subtitle */}
-          <motion.p
-            variants={itemVariants}
-            style={{
-              fontSize: "1.1rem",
-              color: "#475569",
-              textAlign: "center",
-              maxWidth: "700px",
-              margin: "0 auto 48px",
-              lineHeight: 1.8,
-            }}
-          >
-            I&apos;m always excited to discuss new opportunities, collaborate on innovative projects, 
-            or simply chat about technology and AI. Reach out through any of the channels below!
-          </motion.p>
+            <div>
+              <p
+                style={{
+                  fontSize: '1.12rem',
+                  color: 'var(--espresso-soft)',
+                  maxWidth: '58ch',
+                  lineHeight: 1.78,
+                }}
+              >
+                I&apos;m always excited to discuss new opportunities, collaborate on innovative projects,
+                or simply chat about technology and AI. Reach out through any of the channels below!
+              </p>
+            </div>
+          </motion.section>
 
-          {/* Divider */}
           <motion.div
-            variants={itemVariants}
-            style={{
-              width: "60px",
-              height: "4px",
-              background: "linear-gradient(135deg, #0369a1 0%, #06b6d4 100%)",
-              borderRadius: "2px",
-              margin: "0 auto 48px",
-            }}
+            variants={revealUp}
+            className="bookshop-double-rule"
+            style={{ margin: 'clamp(36px, 5vw, 56px) 0 clamp(32px, 4vw, 48px)' }}
           />
 
-          {/* Contact Grid */}
-          <motion.div
-            variants={containerVariants}
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(min(220px, 100%), 1fr))",
-              gap: "24px",
-              marginBottom: "48px",
-            }}
-          >
-            {contactLinks.map((link, index) => (
-              <motion.a
-                key={index}
-                href={link.href}
-                target={link.href.startsWith('mailto:') ? undefined : "_blank"}
-                rel={link.href.startsWith('mailto:') ? undefined : "noopener noreferrer"}
-                variants={cardVariants}
-                whileHover="hover"
-                onMouseEnter={() => setHoveredIndex(index)}
-                onMouseLeave={() => setHoveredIndex(null)}
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  padding: "40px 24px",
-                  borderRadius: "16px",
-                  background: "linear-gradient(135deg, rgba(248, 250, 252, 0.9) 0%, rgba(240, 249, 255, 0.9) 100%)",
-                  border: "2px solid #e2e8f0",
-                  textDecoration: "none",
-                  boxShadow: "0 4px 15px rgba(0, 0, 0, 0.05)",
-                  transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
-                  position: "relative",
-                  overflow: "hidden",
-                }}
-                className="contact-card"
-              >
-                {/* Background gradient on hover */}
-                <div
+          {/* 4-Column Hanging Bookmark Cards */}
+          <motion.div variants={staggerContainer} className="bookmark-grid">
+            {contactLinks.map((link, index) => {
+              const isHovered = hoveredIndex === index;
+              const isMail = link.href.startsWith('mailto:');
+              return (
+                <motion.a
+                  key={link.name}
+                  href={link.href}
+                  target={isMail ? undefined : '_blank'}
+                  rel={isMail ? undefined : 'noopener noreferrer'}
+                  variants={revealUp}
+                  whileHover={{ y: -8, rotateZ: -1 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+                  onMouseEnter={() => setHoveredIndex(index)}
+                  onMouseLeave={() => setHoveredIndex(null)}
+                  className="bookmark-card page-edge-stack"
                   style={{
-                    position: "absolute",
-                    inset: 0,
-                    background: `linear-gradient(135deg, ${link.color}08 0%, transparent 100%)`,
-                    opacity: hoveredIndex === index ? 1 : 0,
-                    transition: "opacity 0.3s ease",
-                    pointerEvents: "none",
-                  }}
-                />
-
-                {/* Type badge */}
-                <motion.span
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ 
-                    opacity: hoveredIndex === index ? 1 : 0.7,
-                    y: hoveredIndex === index ? 0 : -10
-                  }}
-                  style={{
-                    position: "absolute",
-                    top: "12px",
-                    right: "12px",
-                    padding: "4px 10px",
-                    borderRadius: "20px",
-                    background: `${link.color}15`,
-                    color: link.color,
-                    fontSize: "0.7rem",
-                    fontWeight: 700,
-                    border: `1px solid ${link.color}35`,
-                    textTransform: "uppercase",
-                    letterSpacing: "0.05em",
-                    zIndex: 10,
+                    backgroundColor: isHovered
+                      ? 'var(--parchment-raised)'
+                      : 'var(--parchment)',
                   }}
                 >
-                  {link.type}
-                </motion.span>
+                  {/* Bookmark eyelet & Oxblood cord */}
+                  <span className="bookmark-cord" aria-hidden="true" />
+                  <span className="bookmark-eyelet" aria-hidden="true" />
 
-                {/* Icon */}
-                <motion.div
-                  style={{
-                    width: "72px",
-                    height: "72px",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    background: `${link.color}15`,
-                    borderRadius: "50%",
-                    marginBottom: "20px",
-                    border: `2px solid ${link.color}35`,
-                    fontSize: "2.5rem",
-                    transition: "all 0.3s ease",
-                    zIndex: 5,
-                  }}
-                  animate={{ 
-                    scale: hoveredIndex === index ? 1.15 : 1,
-                    rotate: hoveredIndex === index ? 10 : 0,
-                  }}
-                >
-                  {link.icon.startsWith("/") ? (
-                    <Image
-                      src={link.icon}
-                      alt={`${link.name} logo`}
-                      width={40}
-                      height={40}
-                      style={{ objectFit: "contain" }}
-                    />
-                  ) : (
-                    link.icon
-                  )}
-                </motion.div>
+                  <div className="bookmark-card-top">
+                    <div
+                      className="bookmark-icon-box"
+                      style={{
+                        borderColor: isHovered
+                          ? 'var(--oxblood-border)'
+                          : 'var(--espresso-rule)',
+                        backgroundColor: isHovered
+                          ? 'var(--oxblood-tint)'
+                          : 'var(--espresso-faint)',
+                      }}
+                    >
+                      <Image
+                        src={link.icon}
+                        alt={`${link.name} logo`}
+                        width={32}
+                        height={32}
+                        style={{ objectFit: 'contain' }}
+                      />
+                    </div>
 
-                {/* Title */}
-                <h3 style={{
-                  fontSize: "1.35rem",
-                  fontWeight: 700,
-                  color: link.color,
-                  marginBottom: "8px",
-                  textAlign: "center",
-                  position: "relative",
-                  zIndex: 5,
-                }}>
-                  {link.name}
-                </h3>
+                    <span className="ink-stamp">{link.type}</span>
+                  </div>
 
-                {/* Description */}
-                <p style={{
-                  fontSize: "0.95rem",
-                  color: "#64748b",
-                  textAlign: "center",
-                  margin: 0,
-                  position: "relative",
-                  zIndex: 5,
-                }}>
-                  {link.description}
-                </p>
+                  <div style={{ marginTop: '34px' }}>
+                    <h3
+                      style={{
+                        fontSize: '1.5rem',
+                        fontWeight: 600,
+                        color: isHovered ? 'var(--oxblood)' : 'var(--espresso)',
+                        marginBottom: '6px',
+                        transition: 'color 0.2s ease',
+                      }}
+                    >
+                      {link.name}
+                    </h3>
+                    <p
+                      style={{
+                        fontSize: '0.95rem',
+                        color: 'var(--espresso-soft)',
+                      }}
+                    >
+                      {link.description}
+                    </p>
+                  </div>
 
-                <style jsx>{`
-                  .contact-card {
-                    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-                  }
-
-                  .contact-card:hover {
-                    border-color: ${link.color};
-                    box-shadow: 0 12px 30px ${link.color}20;
-                  }
-
-                  @media (hover: none) {
-                    .contact-card:hover {
-                      transform: none;
-                      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-                    }
-                  }
-                `}</style>
-              </motion.a>
-            ))}
+                  {/* Receipt / Bookmark bottom rule */}
+                  <div className="bookmark-footer-rule" aria-hidden="true" />
+                </motion.a>
+              );
+            })}
           </motion.div>
-
         </motion.div>
+
+        <style jsx>{`
+          :global(.correspondence-split) {
+            display: grid;
+            grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+            gap: clamp(24px, 5vw, 64px);
+            align-items: start;
+          }
+
+          :global(.bookmark-grid) {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 24px;
+            padding-top: 16px;
+          }
+
+          :global(.bookmark-card) {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 38px 22px 28px;
+            border: 1.5px solid var(--espresso);
+            border-radius: var(--radius-sharp);
+            transition: background-color 0.2s ease;
+          }
+
+          .bookmark-cord {
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 22px;
+            background-color: var(--oxblood);
+          }
+
+          .bookmark-eyelet {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background-color: var(--parchment);
+            border: 1.5px solid var(--espresso);
+          }
+
+          .bookmark-card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+          }
+
+          .bookmark-icon-box {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--espresso-rule);
+            border-radius: var(--radius-sharp);
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+          }
+
+          .bookmark-footer-rule {
+            margin-top: 24px;
+            height: 4px;
+            border-top: 1px dashed var(--espresso-rule);
+            border-bottom: 1px solid var(--oxblood-border);
+          }
+
+          @media (max-width: 960px) {
+            :global(.correspondence-split) {
+              grid-template-columns: 1fr;
+            }
+
+            :global(.bookmark-grid) {
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+              gap: 32px 20px;
+            }
+          }
+
+          @media (max-width: 560px) {
+            :global(.bookmark-grid) {
+              grid-template-columns: 1fr;
+              gap: 28px;
+            }
+          }
+        `}</style>
       </main>
     </PageTransition>
   );
 }
-``

@@ -1,283 +1,493 @@
-
-// src/app/page.jsx
 'use client';
 
-import { useState } from 'react';
-import Image from "next/image";
-import Link from "next/link";
+import Image from 'next/image';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
-import PageTransition from "./components/PageTransition";
+import PageTransition from './components/PageTransition';
+import BookOpeningCurtain from './components/BookOpeningCurtain';
+import {
+  OpenBookEmblem,
+  FolioEmblem,
+  CompassEmblem,
+  WaxSealEmblem,
+} from './components/BookshopEmblems';
 
-const containerVariants = {
+const heroStagger = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.15,
-      delayChildren: 0.2,
+      staggerChildren: 0.09,
+      delayChildren: 0.08,
     },
   },
 };
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
+const kineticLine = {
+  hidden: { y: '105%', opacity: 0 },
   visible: {
+    y: '0%',
     opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: "easeOut" },
+    transition: {
+      duration: 0.65,
+      ease: [0.22, 1, 0.36, 1],
+    },
   },
 };
 
-const imageVariants = {
-  hidden: { opacity: 0, scale: 0.8 },
+const fadeUp = {
+  hidden: { opacity: 0, y: 18 },
   visible: {
-    opacity: 1,
-    scale: 1,
-    transition: { duration: 0.6, ease: "easeOut" },
-  },
-  hover: {
-    scale: 1.08,
-    rotate: 2,
-    transition: { duration: 0.3 },
-  },
-};
-
-const buttonVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i) => ({
     opacity: 1,
     y: 0,
     transition: {
-      delay: 0.4 + i * 0.1,
       duration: 0.5,
-      ease: "easeOut",
+      ease: [0.22, 1, 0.36, 1],
     },
-  }),
-  hover: {
-    y: -8,
-    boxShadow: "0 12px 40px rgba(3, 105, 161, 0.3)",
-    transition: { duration: 0.3 },
   },
-  tap: {
-    scale: 0.95,
+};
+
+const plateReveal = {
+  hidden: { opacity: 0, scale: 0.96, y: 14 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: [0.22, 1, 0.36, 1],
+    },
   },
 };
 
 export default function Home() {
   const navButtons = [
-    { href: "/about", icon: "/about_icon.png", label: "About", color: '#0369a1' },
-    { href: "/projects", icon: "/task-management.png", label: "Projects", color: '#06b6d4' },
-    { href: "/experiences", icon: "/briefcase.png", label: "Experience", color: '#0891b2' },
-    { href: "/contact", icon: "/mail.png", label: "Contact", color: '#0ea5e9' },
+    { href: '/about', Emblem: OpenBookEmblem, label: 'About', cloth: 'espresso' },
+    { href: '/projects', Emblem: FolioEmblem, label: 'Projects', cloth: 'oxblood' },
+    { href: '/experiences', Emblem: CompassEmblem, label: 'Experience', cloth: 'parchment' },
+    { href: '/contact', Emblem: WaxSealEmblem, label: 'Contact', cloth: 'espresso-oxblood' },
   ];
 
   return (
     <PageTransition>
-      <main style={{
-        minHeight: "100vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "clamp(32px, 6vw, 60px) clamp(16px, 4vw, 48px)",
-        position: "relative",
-        overflow: "hidden",
-      }}>
-        {/* Background decorative elements */}
-        <div style={{
-          position: "absolute",
-          top: "-500px",
-          right: "-500px",
-          width: "1000px",
-          height: "1000px",
-          borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(3, 105, 161, 0.08) 0%, transparent 70%)",
-          pointerEvents: "none",
-        }} />
-        <div style={{
-          position: "absolute",
-          bottom: "-300px",
-          left: "-300px",
-          width: "600px",
-          height: "600px",
-          borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(6, 182, 212, 0.08) 0%, transparent 70%)",
-          pointerEvents: "none",
-        }} />
-
-        <motion.section
+      <BookOpeningCurtain />
+      <main
+        style={{
+          minHeight: '100vh',
+          display: 'flex',
+          alignItems: 'center',
+        }}
+      >
+        <motion.div
+          className="bookshop-shell"
           initial="hidden"
           animate="visible"
-          variants={containerVariants}
-          style={{
-            width: "100%",
-            maxWidth: "900px",
-            textAlign: "center",
-            position: "relative",
-            zIndex: 1,
-          }}
+          variants={heroStagger}
         >
-          {/* Profile Image */}
-          <motion.div
-            variants={imageVariants}
-            whileHover="hover"
-            style={{
-              position: "relative",
-              marginBottom: "48px",
-              width: "clamp(160px, 22vw, 220px)",
-              height: "clamp(160px, 22vw, 220px)",
-              borderRadius: "50%",
-              overflow: "hidden",
-              margin: "0 auto 48px",
-              boxShadow: "0 20px 50px rgba(3, 105, 161, 0.2)",
-              border: "3px solid #e2e8f0",
-              background: "linear-gradient(135deg, #f0f9ff 0%, #eff6ff 100%)",
-            }}
-            className="profile-image"
-          >
-            <Image 
-              src="/Headshot.png" 
-              alt="Jeffrey Di Perna" 
-              width={220}
-              height={220}
-              style={{ width: "100%", height: "100%" }}
-            />
-          </motion.div>
-
-          {/* Main Title */}
-          <motion.h1
-            variants={itemVariants}
-            style={{
-              margin: 0,
-              fontSize: "clamp(2.5rem, 6vw, 4rem)",
-              fontWeight: 800,
-              letterSpacing: "-0.02em",
-              background: "linear-gradient(135deg, #0369a1 0%, #06b6d4 100%)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
-              marginBottom: "8px",
-            }}
-          >
-            Jeffrey Di Perna
-          </motion.h1>
-
-          {/* Subtitle */}
-          <motion.p
-            variants={itemVariants}
-            style={{
-              margin: "0 0 12px 0",
-              fontSize: "clamp(1.2rem, 3vw, 1.5rem)",
-              fontWeight: 700,
-              color: "#0f172a",
-            }}
-          >
-            <span style={{ display: "block" }}>
-              Enterprise Portfolio Analyst Intern @ Geotab
-            </span>
-            <span style={{ display: "block" }}>
-              Computer Engineering Student @ Queen&apos;s University
-            </span>
-          </motion.p>
-
-          {/* Description */}
-          <motion.p
-            variants={itemVariants}
-            style={{
-              margin: "0 0 48px 0",
-              fontSize: "1.1rem",
-              color: "#475569",
-              maxWidth: "650px",
-              lineHeight: 1.8,
-              marginLeft: "auto",
-              marginRight: "auto",
-            }}
-          >
-            Building innovative AI-driven solutions and full-stack applications. 
-            Passionate about machine learning, financial technology, and creating impactful software.
-          </motion.p>
-
-          {/* Navigation Grid */}
-          <motion.nav
-            variants={containerVariants}
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-              gap: "20px",
-              marginTop: "48px",
-              maxWidth: "700px",
-              margin: "48px auto 0",
-            }}
-          >
-            {navButtons.map((btn, i) => (
-              <motion.div
-                key={btn.href}
-                custom={i}
-                variants={buttonVariants}
-                whileHover="hover"
-                whileTap="tap"
-              >
-                <Link
-                  href={btn.href}
+          {/* Frontispiece Asymmetric Spread */}
+          <section className="home-frontispiece">
+            {/* Left Page: Literary Title & Colophon Bio */}
+            <div className="home-frontispiece-copy">
+              <div style={{ overflow: 'hidden', marginBottom: '26px' }}>
+                <motion.h1
+                  variants={kineticLine}
                   style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: "12px",
-                    padding: "32px 20px",
-                    borderRadius: "16px",
-                    background: "linear-gradient(135deg, rgba(3, 105, 161, 0.08) 0%, rgba(6, 182, 212, 0.08) 100%)",
-                    border: "2px solid #e2e8f0",
-                    color: "#0f172a",
-                    textDecoration: "none",
-                    fontWeight: 700,
-                    fontSize: "1rem",
-                    transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
-                    cursor: "pointer",
-                    position: "relative",
-                    overflow: "hidden",
+                    fontSize: 'clamp(3.2rem, 7.2vw, 5.65rem)',
+                    fontWeight: 600,
+                    letterSpacing: '-0.03em',
+                    lineHeight: 0.96,
+                    color: 'var(--espresso)',
                   }}
-                  className={`nav-btn nav-btn-${i}`}
                 >
-                  <span style={{
-                    fontSize: "2.5rem",
-                    width: "40px",
-                    height: "40px",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}>
-                    {btn.icon.startsWith("/") ? (
-                      <Image
-                        src={btn.icon}
-                        alt={`${btn.label} icon`}
-                        width={40}
-                        height={40}
-                        style={{ objectFit: "contain" }}
-                      />
-                    ) : (
-                      btn.icon
-                    )}
+                  Jeffrey Di Perna
+                </motion.h1>
+              </div>
+
+              <motion.div
+                variants={fadeUp}
+                style={{
+                  borderLeft: '3px solid var(--oxblood)',
+                  paddingLeft: '20px',
+                  marginBottom: '28px',
+                }}
+              >
+                <p
+                  style={{
+                    fontFamily: 'var(--font-display-family)',
+                    fontSize: 'clamp(1.15rem, 2.2vw, 1.42rem)',
+                    fontWeight: 500,
+                    color: 'var(--espresso)',
+                    lineHeight: 1.42,
+                  }}
+                >
+                  <span style={{ display: 'block' }}>
+                    Enterprise Portfolio Business Analyst Intern @ Geotab
                   </span>
-                  <span>{btn.label}</span>
-
-                  <style jsx>{`
-                    .nav-btn-${i} {
-                      background: linear-gradient(135deg, rgba(3, 105, 161, 0.08) 0%, rgba(6, 182, 212, 0.08) 100%);
-                    }
-
-                    .nav-btn-${i}:hover {
-                      border-color: ${btn.color};
-                      background: linear-gradient(135deg, rgba(3, 105, 161, 0.12) 0%, rgba(6, 182, 212, 0.12) 100%);
-                      box-shadow: 0 12px 40px rgba(3, 105, 161, 0.2);
-                    }
-                  `}</style>
-                </Link>
+                  <span
+                    style={{
+                      display: 'block',
+                      color: 'var(--espresso-soft)',
+                      fontStyle: 'italic',
+                      marginTop: '4px',
+                    }}
+                  >
+                    Computer Engineering Student @ Queen&apos;s University
+                  </span>
+                </p>
               </motion.div>
-            ))}
-          </motion.nav>
 
-        </motion.section>
+              <motion.p
+                variants={fadeUp}
+                style={{
+                  fontSize: '1.06rem',
+                  color: 'var(--espresso-soft)',
+                  maxWidth: '54ch',
+                  lineHeight: 1.78,
+                }}
+              >
+                Building innovative AI-driven solutions and full-stack applications.
+                Passionate about machine learning, financial technology, and creating impactful software.
+              </motion.p>
+            </div>
+
+            {/* Right Stage: Ex-Libris Portrait Plate */}
+            <motion.div
+              variants={plateReveal}
+              whileHover={{ y: -4 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              className="home-exlibris-wrap"
+            >
+              <div className="home-exlibris-plate page-edge-stack bookplate-corners">
+                <div className="home-exlibris-inner">
+                  <Image
+                    src="/headshot2.png"
+                    alt="Jeffrey Di Perna"
+                    width={420}
+                    height={480}
+                    priority
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: 'center top',
+                    }}
+                  />
+                </div>
+              </div>
+            </motion.div>
+          </section>
+
+          {/* Standing 3D Pull-Out Bookshelf */}
+          <motion.section
+            variants={fadeUp}
+            style={{ marginTop: 'clamp(44px, 6vw, 68px)' }}
+          >
+            <nav
+              aria-label="Portfolio sections"
+              className="shelf-stage"
+            >
+              <div className="shelf-volumes">
+                {navButtons.map(({ href, Emblem, label, cloth }) => (
+                  <motion.div
+                    key={href}
+                    className="shelf-slot"
+                    whileHover={{ y: -18, rotateY: -7, rotateZ: -1.4 }}
+                    whileTap={{ y: -6, scale: 0.98 }}
+                    transition={{ type: 'spring', stiffness: 340, damping: 24 }}
+                  >
+                    <Link href={href} className={`book-volume cloth-${cloth}`}>
+                      {/* Stacked page block at top edge */}
+                      <span className="book-top-pages" aria-hidden="true" />
+                      {/* Left spine crease & raised bands */}
+                      <span className="book-spine-crease" aria-hidden="true">
+                        <span className="spine-band" />
+                        <span className="spine-band" />
+                      </span>
+                      {/* Hanging Oxblood bookmark ribbon */}
+                      <span className="book-ribbon" aria-hidden="true" />
+
+                      {/* Inset Parchment Bookplate with Custom Emblem & Title */}
+                      <span className="book-cover-plate bookplate-corners">
+                        <span className="book-emblem-wrap">
+                          <Emblem size={38} />
+                        </span>
+                        <span className="book-cover-title">{label}</span>
+                      </span>
+                    </Link>
+                  </motion.div>
+                ))}
+              </div>
+
+              {/* Physical Espresso Shelf Ledge */}
+              <div className="shelf-ledge" aria-hidden="true">
+                <div className="shelf-ledge-lip" />
+              </div>
+            </nav>
+          </motion.section>
+        </motion.div>
+
+        <style jsx>{`
+          .home-frontispiece {
+            display: grid;
+            grid-template-columns: minmax(0, 1.38fr) minmax(240px, 0.85fr);
+            gap: clamp(32px, 5vw, 64px);
+            align-items: end;
+          }
+
+          .home-frontispiece-copy {
+            padding-bottom: 8px;
+          }
+
+          :global(.home-exlibris-wrap) {
+            position: relative;
+            width: 100%;
+            max-width: 310px;
+            justify-self: end;
+          }
+
+          .home-exlibris-plate {
+            position: relative;
+            padding: 12px;
+            background-color: var(--parchment);
+            border: 1.5px solid var(--espresso);
+            border-radius: var(--radius-sharp);
+          }
+
+          .home-exlibris-inner {
+            aspect-ratio: 4 / 4.4;
+            width: 100%;
+            border: 1px solid var(--espresso-rule);
+            overflow: hidden;
+          }
+
+          /* 3D Pull-Out Bookshelf */
+          .shelf-stage {
+            perspective: 1200px;
+            padding-top: 18px;
+          }
+
+          .shelf-volumes {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            align-items: end;
+            padding: 0 18px;
+            transform-style: preserve-3d;
+          }
+
+          .shelf-slot {
+            transform-origin: bottom center;
+          }
+
+          :global(.book-volume) {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 224px;
+            padding: 22px 20px 22px 26px;
+            border-radius: 2px 4px 4px 2px;
+            border: 1.5px solid var(--espresso);
+            transition: box-shadow 0.28s ease;
+            box-shadow:
+              4px 0 0 0 var(--parchment),
+              5px 0 0 0 var(--espresso-rule),
+              8px 0 0 0 var(--parchment),
+              9px 0 0 0 var(--espresso);
+          }
+
+          :global(.book-volume:hover) {
+            box-shadow:
+              8px 14px 26px -6px rgba(30, 24, 20, 0.32),
+              4px 0 0 0 var(--parchment),
+              5px 0 0 0 var(--espresso-rule),
+              8px 0 0 0 var(--parchment),
+              9px 0 0 0 var(--espresso);
+          }
+
+          :global(.cloth-espresso) {
+            background-color: var(--espresso);
+          }
+
+          :global(.cloth-oxblood) {
+            background-color: var(--oxblood);
+          }
+
+          :global(.cloth-parchment) {
+            background-color: var(--parchment);
+          }
+
+          :global(.cloth-espresso-oxblood) {
+            background-color: var(--espresso);
+            border-top: 6px solid var(--oxblood);
+          }
+
+          .book-top-pages {
+            position: absolute;
+            top: -8px;
+            left: 6px;
+            right: 2px;
+            height: 7px;
+            background: repeating-linear-gradient(
+              to bottom,
+              var(--parchment) 0px,
+              var(--parchment) 1.5px,
+              var(--espresso-rule) 2px
+            );
+            border-top: 1px solid var(--espresso);
+            border-left: 1px solid var(--espresso);
+            border-right: 1px solid var(--espresso);
+            transform: skewX(-32deg);
+            transform-origin: bottom left;
+            pointer-events: none;
+          }
+
+          .book-spine-crease {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 14px;
+            border-right: 1px solid rgba(245, 240, 230, 0.24);
+            background: linear-gradient(
+              to right,
+              rgba(245, 240, 230, 0.14),
+              transparent 65%,
+              rgba(30, 24, 20, 0.18)
+            );
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 18px 0;
+            pointer-events: none;
+          }
+
+          :global(.cloth-parchment) .book-spine-crease {
+            border-right: 1px solid var(--espresso-rule);
+            background: linear-gradient(
+              to right,
+              rgba(30, 24, 20, 0.08),
+              transparent
+            );
+          }
+
+          .spine-band {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background-color: var(--oxblood);
+            opacity: 0.85;
+          }
+
+          :global(.cloth-oxblood) .spine-band {
+            background-color: var(--parchment);
+            opacity: 0.55;
+          }
+
+          .book-ribbon {
+            position: absolute;
+            top: -2px;
+            right: 22px;
+            width: 10px;
+            height: 22px;
+            background-color: var(--oxblood);
+            border: 1px solid var(--espresso);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+            transition: height 0.25s ease;
+            pointer-events: none;
+          }
+
+          :global(.cloth-oxblood) .book-ribbon {
+            background-color: var(--espresso);
+          }
+
+          :global(.book-volume:hover) .book-ribbon {
+            height: 30px;
+          }
+
+          .book-cover-plate {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 18px 16px;
+            background-color: var(--parchment);
+            border: 1px solid var(--espresso);
+            border-radius: 1px;
+            width: 100%;
+          }
+
+          .book-emblem-wrap {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+          }
+
+          .book-cover-title {
+            font-family: var(--font-display-family);
+            font-size: 1.32rem;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+            color: var(--espresso);
+            transition: color 0.2s ease;
+          }
+
+          :global(.book-volume:hover) .book-cover-title {
+            color: var(--oxblood);
+          }
+
+          .shelf-ledge {
+            position: relative;
+            z-index: 2;
+            height: 14px;
+            background-color: var(--espresso);
+            border-radius: 2px;
+            box-shadow: 0 8px 16px -6px rgba(30, 24, 20, 0.35);
+          }
+
+          .shelf-ledge-lip {
+            height: 3px;
+            width: 100%;
+            background-color: var(--oxblood);
+          }
+
+          @media (max-width: 980px) {
+            .home-frontispiece {
+              grid-template-columns: 1fr;
+              align-items: start;
+            }
+
+            :global(.home-exlibris-wrap) {
+              justify-self: start;
+              max-width: 270px;
+            }
+
+            .shelf-volumes {
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+              gap: 24px 20px;
+              padding: 0 8px;
+            }
+          }
+
+          @media (max-width: 560px) {
+            .shelf-volumes {
+              grid-template-columns: 1fr;
+              gap: 20px;
+            }
+
+            :global(.book-volume) {
+              min-height: 140px;
+            }
+
+            .book-cover-plate {
+              flex-direction: row;
+              align-items: center;
+              justify-content: flex-start;
+              gap: 16px;
+            }
+          }
+        `}</style>
       </main>
     </PageTransition>
   );

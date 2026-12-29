@@ -1,12 +1,17 @@
-
-// src/components/Header.jsx
-
 'use client';
 
 import { useState, useEffect } from 'react';
-import Link from "next/link";
-import { motion } from 'framer-motion';
+import Link from 'next/link';
+import { motion, AnimatePresence } from 'framer-motion';
 import { usePathname } from 'next/navigation';
+
+const navItems = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Experience', href: '/experiences' },
+  { label: 'Contact', href: '/contact' },
+];
 
 const Header = () => {
   const pathname = usePathname();
@@ -15,163 +20,258 @@ const Header = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 12);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  const navItems = [
-    { label: 'Home', href: '/' },
-    { label: 'About', href: '/about' },
-    { label: 'Projects', href: '/projects' },
-    { label: 'Experience', href: '/experiences' },
-    { label: 'Contact', href: '/contact' },
-  ];
 
   const isActive = (href) => pathname === href;
 
   return (
     <motion.header
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
+      initial={{ y: -20, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       style={{
-        position: "sticky",
+        position: 'sticky',
         top: 0,
         zIndex: 50,
-        width: "100%",
-        background: isScrolled 
-          ? "rgba(255, 255, 255, 0.95)" 
-          : "rgba(255, 255, 255, 0.8)",
-        backdropFilter: "blur(16px)",
-        WebkitBackdropFilter: "blur(16px)",
-        borderBottom: isScrolled 
-          ? "1px solid rgba(30, 41, 59, 0.15)" 
-          : "1px solid transparent",
-        boxShadow: isScrolled 
-          ? "0 10px 30px rgba(30, 41, 59, 0.1)" 
-          : "none",
-        transition: "all 0.3s ease",
+        width: '100%',
+        backgroundColor: isScrolled
+          ? 'rgba(245, 240, 230, 0.96)'
+          : 'rgba(245, 240, 230, 0.88)',
+        backdropFilter: 'blur(10px)',
+        WebkitBackdropFilter: 'blur(10px)',
+        borderBottom: '1px solid var(--espresso-rule)',
+        boxShadow: '0 3px 0 0 var(--parchment), 0 4px 0 0 var(--espresso-faint)',
+        transition: 'background-color 0.25s ease',
       }}
     >
-      <div style={{
-        maxWidth: "1200px",
-        margin: "0 auto",
-        padding: "16px 24px",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-      }}>
+      <div
+        style={{
+          maxWidth: 'var(--max-w)',
+          margin: '0 auto',
+          padding: '15px clamp(20px, 4vw, 48px)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '24px',
+        }}
+      >
         {/* Brand */}
-        <Link 
-          href="/" 
+        <Link
+          href="/"
           style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "8px",
-            color: "#0369a1",
-            textDecoration: "none",
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '10px',
+            color: 'var(--espresso)',
+            fontFamily: 'var(--font-display-family)',
             fontWeight: 700,
-            fontSize: "1.2rem",
-            letterSpacing: "-0.02em",
-            transition: "all 0.3s ease",
+            fontSize: '1.22rem',
+            letterSpacing: '-0.02em',
           }}
-          className="brand-link"
         >
-          <span style={{ fontSize: "1.5rem" }}>◆</span>
+          <span style={{ color: 'var(--oxblood)', fontSize: '1.05rem' }}>
+            ◆
+          </span>
           <span>Jeffrey</span>
         </Link>
 
         {/* Desktop Navigation */}
-        <nav 
+        <nav
+          aria-label="Primary navigation"
+          className="bookshop-desktop-nav"
           style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "32px",
+            display: 'flex',
+            alignItems: 'center',
+            gap: '28px',
           }}
-          className="desktop-nav"
         >
-          {navItems.map((item) => (
-            <motion.div
-              key={item.href}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
+          {navItems.map((item) => {
+            const active = isActive(item.href);
+            return (
               <Link
+                key={item.href}
                 href={item.href}
                 style={{
-                  color: isActive(item.href) ? "#0369a1" : "#64748b",
-                  textDecoration: "none",
-                  fontWeight: 600,
-                  fontSize: "0.95rem",
-                  position: "relative",
-                  transition: "color 0.3s ease",
-                  paddingBottom: "4px",
-                  borderBottom: isActive(item.href) 
-                    ? "2px solid #0369a1" 
-                    : "2px solid transparent",
-                  display: "inline-block",
+                  position: 'relative',
+                  padding: '6px 2px',
+                  fontSize: '0.94rem',
+                  fontWeight: active ? 600 : 500,
+                  color: active ? 'var(--oxblood)' : 'var(--espresso-soft)',
+                  transition: 'color 0.2s ease',
                 }}
-                className={`nav-link ${isActive(item.href) ? 'active' : ''}`}
               >
                 {item.label}
+                {active && (
+                  <motion.span
+                    layoutId="bookshop-nav-ribbon"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    style={{
+                      position: 'absolute',
+                      left: 0,
+                      right: 0,
+                      bottom: '-2px',
+                      height: '2px',
+                      backgroundColor: 'var(--oxblood)',
+                    }}
+                  />
+                )}
               </Link>
-            </motion.div>
-          ))}
+            );
+          })}
         </nav>
 
-        {/* Resume CTA */}
-        <motion.a
-          href="/resume.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          whileHover={{ scale: 1.05, y: -2 }}
-          whileTap={{ scale: 0.95 }}
-          style={{
-            padding: "10px 24px",
-            borderRadius: "8px",
-            background: "linear-gradient(135deg, #0369a1 0%, #06b6d4 100%)",
-            color: "#ffffff",
-            textDecoration: "none",
-            fontWeight: 600,
-            fontSize: "0.9rem",
-            border: "1px solid rgba(3, 105, 161, 0.3)",
-            boxShadow: "0 4px 15px rgba(3, 105, 161, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2)",
-            transition: "all 0.3s ease",
-            cursor: "pointer",
-          }}
-          className="resume-btn"
-        >
-          Resume
-        </motion.a>
+        {/* Desktop Resume CTA & Mobile Menu Toggle */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <motion.a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.97 }}
+            className="bookshop-resume-btn"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '9px 20px',
+              backgroundColor: 'var(--espresso)',
+              color: 'var(--parchment)',
+              fontFamily: 'var(--font-display-family)',
+              fontWeight: 600,
+              fontSize: '0.92rem',
+              borderRadius: 'var(--radius-sharp)',
+              border: '1px solid var(--espresso)',
+              transition: 'background-color 0.2s ease, border-color 0.2s ease',
+            }}
+          >
+            Resume
+          </motion.a>
+
+          <button
+            type="button"
+            onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+            aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isMobileMenuOpen}
+            className="bookshop-mobile-toggle"
+            style={{
+              display: 'none',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: '40px',
+              height: '40px',
+              backgroundColor: 'var(--parchment)',
+              border: '1px solid var(--espresso-rule)',
+              borderRadius: 'var(--radius-sharp)',
+              color: 'var(--espresso)',
+              cursor: 'pointer',
+              padding: 0,
+            }}
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              {isMobileMenuOpen ? (
+                <path
+                  d="M4 4L14 14M14 4L4 14"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="square"
+                />
+              ) : (
+                <path
+                  d="M2.5 5H15.5M2.5 9H15.5M2.5 13H15.5"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="square"
+                />
+              )}
+            </svg>
+          </button>
+        </div>
       </div>
 
+      {/* Mobile Drawer */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            style={{
+              overflow: 'hidden',
+              borderTop: '1px solid var(--espresso-rule)',
+              backgroundColor: 'var(--parchment)',
+            }}
+          >
+            <nav
+              aria-label="Mobile navigation"
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                padding: '16px 20px 24px',
+                gap: '4px',
+              }}
+            >
+              {navItems.map((item) => {
+                const active = isActive(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    style={{
+                      padding: '12px 10px',
+                      fontSize: '1.05rem',
+                      fontWeight: active ? 700 : 500,
+                      color: active ? 'var(--oxblood)' : 'var(--espresso)',
+                      borderBottom: '1px solid var(--espresso-rule)',
+                    }}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  marginTop: '14px',
+                  padding: '12px 16px',
+                  backgroundColor: 'var(--espresso)',
+                  color: 'var(--parchment)',
+                  fontFamily: 'var(--font-display-family)',
+                  fontWeight: 600,
+                  fontSize: '0.96rem',
+                  textAlign: 'center',
+                  borderRadius: 'var(--radius-sharp)',
+                }}
+              >
+                Resume
+              </a>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       <style jsx>{`
-        .nav-link {
-          background: linear-gradient(to right, #0369a1 0%, #06b6d4 100%);
-          background-size: 200% 2px;
-          background-position: 200% 100%;
-          background-repeat: no-repeat;
-          transition: all 0.3s ease;
-        }
-
-        .nav-link:hover:not(.active) {
-          background-position: 0% 100%;
-        }
-
-        .resume-btn:hover {
-          box-shadow: 0 8px 25px rgba(3, 105, 161, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        .bookshop-resume-btn:hover {
+          background-color: var(--oxblood) !important;
+          border-color: var(--oxblood) !important;
         }
 
         @media (max-width: 768px) {
-          .desktop-nav {
-            display: none;
+          .bookshop-desktop-nav,
+          .bookshop-resume-btn {
+            display: none !important;
           }
 
-          .resume-btn {
-            display: none;
+          .bookshop-mobile-toggle {
+            display: inline-flex !important;
           }
         }
       `}</style>
