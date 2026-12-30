@@ -55,37 +55,27 @@ const projects = [
     ],
   },
   {
-    title: 'Resume and coverletter optimizer',
-    description: 'AI-powered resume and cover letter analysis',
-    date: 'Sept 2025 - Apr 2026',
-    points: [
-      'Created a service that analyzes resume structure and keywords, improving interview callback rates by 30%',
-      'Leveraged NLP to analyze resumes and enhance effectiveness for ATS systems on a specific job posting',
-      "Reduced resume editing time by 35 minutes per user and integrated the project into Queen's official career service",
-    ],
-  },
-  {
-    title: 'RAG Agent for Document Analysis',
-    date: 'Sept 2025',
-    githubLink: 'https://github.com/JeffreyDiPerna/RAG_Agent',
-    description: 'Intelligent document analysis system',
-    points: [
-      "Created RAG agent to answer questions about submitted documents using Python, Docker and REST API's",
-      'Developed a chunking and overlap strategy to increase context hit rate and reduced average tokens retrieved by ~22%.',
-      'Implemented scheduled refresh jobs to keep embeddings current, using Inngest recurring events with datetime windows; maintained <24h staleness on document updates with 0 missed refreshes over 4 weeks.',
-    ],
-  },
-  {
     title: 'American Sign Language Translator',
     date: 'Sep 2024 – Mar 2025',
     description: 'Deep-learning ASL gesture detection',
     githubLink: 'https://github.com/JeffreyDiPerna/AI_ASL_Sign_Language_Translator',
     points: [
+      'Winner of the Social Impact Award at the Canadian Undergraduate Conference for Artificial Intelligence',
+      'First place at Microsoft Firm Day Hackathon',
       'Engineered a deep-learning ASL gesture detection tool trained on 2000+ videos, achieving 90% accuracy',
       'Implemented Convolutional Neural Networks (CNNs) using Python, Hugging Face, and supervised learning',
       'Adapted 3D-to-2D CNN with temporal stacking, cutting the required compute by 62%',
-      'First place at Microsoft Firm Day Hackathon',
-      'Winner of the Social Impact Award at the Canadian Conference for Artificial Intelligence',
+      
+    ],
+  },
+  {
+    title: 'Resume AI Optimizer',
+    description: 'AI-powered resume and cover letter analysis',
+    date: 'Oct 2025 – Apr 2026',
+    points: [
+      'Engineered an AI resume analyzer using Python and Gemini API increasing interview callback rates 30%',
+      "Built project in collaboration with Queen's career services",
+      'Reduced application time by 35 minutes per user by automating resume optimization and cover letter writing',
     ],
   },
   {
@@ -96,6 +86,16 @@ const projects = [
     points: [
       'Developed a time-series forecasting pipeline that processes historical stock data using Python, PyTorch, and a long-short term memory architecture',
       'Trained the model to achieve an error < 4% to the actual stock price using Adam optimization',
+    ],
+  },
+  {
+    title: 'Self-Driving Taxi',
+    description: 'Autonomous vehicle navigation and machine vision',
+    date: 'Jan 2026 – Apr 2026',
+    points: [
+      'Engineered autonomous route planning using Python graph algorithms to achieve 1st place in vehicle testing',
+      'Trained a YOLO model using custom image datasets to achieve 92% object detection accuracy',
+      'Engineered autonomous steering using PID control and grayscale sensors',
     ],
   },
 ];
